@@ -120,13 +120,10 @@ plt.close(fig3)
 st.header("Validación estadística")
 st.markdown(
     """
-    **Prueba aplicada en la Tarea 3:** [Coloca aquí el nombre de tu prueba, p. ej., prueba de hipótesis / chi-cuadrado / t-test]
-    sobre la capacidad instalada según tecnología de generación en Sudamérica.
+    **Prueba aplicada en la Tarea 3:** Prueba t de Welch para muestras independientes (`scipy.stats.ttest_ind(..., equal_var=False)`) comparando la capacidad instalada (`capacity_mw`) entre centrales hidroeléctricas (`Hydro`) y de gas (`Gas`) en Sudamérica, con un resultado de **estadístico t = -0.8523** y **p-value = 0.3943** (frente a un nivel de significancia $\\alpha = 0.05$).
 
     **¿Qué significa este resultado en palabras sencillas?**
-    [Reemplaza este bloque con tu resultado real y su interpretación directa: explica si las diferencias observadas
-    entre tipos de generación responden a un patrón real de cómo se construyen las plantas en la región y no a simple
-    casualidad de los registros, evitando tecnicismos sin explicar.]
+    Como el valor *p* (0.3943) es mayor que 0.05, **no se rechaza la hipótesis nula**: entre las plantas hidroeléctricas y las de gas en Sudamérica no encontramos una diferencia estadísticamente significativa en su capacidad instalada promedio. Esto quiere decir que, aunque a simple vista o por el diseño de cada tecnología parezcan distintas, en los registros de la región ambas muestran un comportamiento estadístico comparable en su escala de potencia (y, como se señaló en la revisión metodológica del trabajo, comparar solo dos tecnologías no permite generalizar este resultado a todo el resto de fuentes, como solar, eólica o carbón).
     """
 )
 
@@ -136,21 +133,16 @@ st.header("Hallazgos y narrativa ejecutiva")
 st.markdown(
     """
     ### ¿Qué analicé?
-    Revisamos los registros de plantas de generación eléctrica en Sudamérica provenientes de la *Global Power Plant
-    Database*, observando qué tipos de fuentes producen energía, cuánta potencia aporta cada planta y cómo se
-    distribuye esa oferta entre países vecinos, con especial atención en Colombia.
+    Revisamos los registros de plantas de generación eléctrica en Sudamérica a partir de la *Global Power Plant Database* (dentro de un dataset global de 28,664 centrales), analizando la capacidad instalada (`capacity_mw`), la generación estimada (`estimated_generation_gwh`), los tipos de combustible/tecnología (`fuel1`), los años de puesta en marcha y el posicionamiento de Colombia frente a sus vecinos sudamericanos.
 
     ### ¿Qué encontré?
-    [Completa con tus hallazgos de la Tarea 3 en lenguaje claro: por ejemplo, el peso histórico de la hidroelectricidad,
-    la presencia de generación térmica o renovable no convencional y las diferencias de tamaño entre plantas.]
+    En Sudamérica existe una marcada desigualdad en la escala de las plantas: conviven muchas unidades de pequeña y mediana capacidad con centrales de gran escala y megaproyectos (especialmente hidroeléctricos) que concentran altos volúmenes de potencia y generación estimada, con una correlación fuerte entre `capacity_mw` y `estimated_generation_gwh` (0.91). En la composición por cantidad de plantas, el agua (`Hydro`) lidera en la región y en Colombia (donde destacan 12 centrales hidroeléctricas frente a 5 de gas, 3 de carbón y 1 de petróleo), con un peso relevante de tecnologías térmicas como petróleo o gas según el país, mientras que las fuentes renovables no convencionales como solar y eólica tienen una presencia aún limitada en el registro.
 
     ### ¿Qué significa?
-    [Completa con la implicación práctica: por ejemplo, qué implica depender fuertemente de una sola fuente ante
-    variaciones climáticas o qué oportunidades y retos existen en la diversificación frente a la región.]
+    Contar con una matriz apoyada fuertemente en centrales hidroeléctricas aporta generación limpia a gran escala, pero hace que la disponibilidad hídrica y las condiciones climáticas influyan de forma importante en la oferta energética, mientras que los rezagos en fuentes solares y eólicas reflejan oportunidades pendientes para equilibrar el sistema. Asimismo, distinguir entre el número de plantas y su capacidad en MW es clave: un grupo reducido de grandes centrales puede pesar más en la potencia total que muchas instalaciones pequeñas, y las limitaciones o vacíos en los datos históricos obligan a leer las tendencias con cautela.
 
     ### ¿Qué se recomendaría?
-    [Completa con sugerencias concretas basadas en tus datos: por ejemplo, priorizar diversificación tecnológica,
-    monitorear activos de mayor capacidad y evaluar complementariedad regional en planeación energética.]
+    Para orientar la toma de decisiones energéticas y técnicas, se recomienda avanzar en la diversificación tecnológica incorporando y ampliando capacidad solar y eólica de forma complementaria, dar seguimiento prioritario a las centrales y tecnologías de mayor peso en la capacidad instalada y validar las proyecciones con datos operativos actualizados y completos antes de tomar decisiones de inversión o planeación de largo plazo.
     """
 )
 
