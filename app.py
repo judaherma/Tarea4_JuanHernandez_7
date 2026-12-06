@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 import streamlit as st
+from pathlib import Path
 
 # 1. Configuración general de la página
 st.set_page_config(
@@ -20,7 +21,8 @@ def cargar_datos(ruta: str) -> pd.DataFrame:
     df = df.dropna(subset=["country_long", "fuel1", "capacity_mw"])
     return df
 
-df = cargar_datos("/home/juan-hernandez/mi_entorno/ProgramaciónAD/power_plants_sa.csv")
+RUTA_CSV = Path(__file__).resolve().parent / "power_plants_sa.csv"
+df = cargar_datos(RUTA_CSV)
 
 # Encabezado principal
 st.title("Capacidad Instalada y Diversificación Energética en Sudamérica")
